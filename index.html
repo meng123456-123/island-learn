@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="成长岛">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15171d" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+<link rel="apple-touch-startup-image" href="./assets/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="./assets/splash-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3)">
+<title>成长岛 · 学习原型</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#20242c;--sub:#7b8190;--line:#eceef3;--primary:#6c5ce7;--primary2:#8e7cf0;--green:#22b573;--orange:#ff9f43;--red:#ef5b6b;--shadow:0 8px 24px rgba(50,55,90,.07)}
+@media (prefers-color-scheme:dark){:root{--bg:#15171d;--card:#20232b;--text:#f2f3f7;--sub:#9aa1b2;--line:#303541;--shadow:0 8px 24px rgba(0,0,0,.22)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overscroll-behavior:none}
+body{max-width:520px;margin:0 auto;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{border:0;cursor:pointer;color:inherit}
+header{position:sticky;top:0;z-index:10;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.title{font-size:24px;font-weight:800;letter-spacing:.5px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;box-shadow:var(--shadow)}
+main{padding:16px 16px calc(92px + env(safe-area-inset-bottom))}
+.view{display:none;animation:fade .18s ease}.view.active{display:block}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:var(--shadow);border:1px solid var(--line);margin-bottom:14px}
+.hero{background:linear-gradient(135deg,#7567eb,#9b8cf4);color:#fff;border:0;position:relative;overflow:hidden}
+.hero:after{content:"🌱";position:absolute;right:16px;bottom:-12px;font-size:86px;opacity:.22}
+.hero h2{margin:0 0 6px;font-size:22px}.hero p{margin:0;opacity:.9;font-size:14px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{background:rgba(255,255,255,.16);border-radius:16px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px}.stat span{font-size:12px;opacity:.88}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}
+.section-title h3{margin:0;font-size:17px}.section-title span{font-size:12px;color:var(--sub)}
+.task{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0;padding-bottom:0}.task:first-child{padding-top:0}
+.check{width:44px;height:44px;border-radius:15px;background:var(--bg);border:2px solid var(--line);font-size:21px;display:grid;place-items:center;flex:none;transition:.15s}
+.check.done{background:var(--green);border-color:var(--green);color:#fff;transform:scale(1.03)}
+.task-info{flex:1;min-width:0}.task-info b{display:block;font-size:16px}.task-info span{font-size:12px;color:var(--sub)}
+.points{color:var(--orange);font-weight:800;font-size:13px;white-space:nowrap}
+.btn{background:var(--primary);color:#fff;border-radius:15px;padding:12px 16px;font-weight:700;box-shadow:0 5px 14px rgba(108,92,231,.22);transition:.12s}
+.btn:active{transform:scale(.97)}.btn.secondary{background:var(--bg);color:var(--text);border:1px solid var(--line);box-shadow:none}.btn.small{padding:8px 12px;font-size:13px;border-radius:12px}
+.btn.green{background:var(--green)}.btn.orange{background:var(--orange)}.btn.red{background:var(--red)}
+.row{display:flex;gap:10px;align-items:center}.row.wrap{flex-wrap:wrap}.grow{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px 12px;text-align:center;box-shadow:var(--shadow)}
+.tool .ico{font-size:30px;display:block;margin-bottom:7px}.tool b{font-size:15px;display:block}.tool span{font-size:11px;color:var(--sub)}
+.notice{border-radius:16px;background:#fff5df;color:#966315;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:14px}
+@media (prefers-color-scheme:dark){.notice{background:#3a3021;color:#f2c875}}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.tabs{max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tab{background:none;padding:5px 0;color:var(--sub);font-size:11px}.tab span{display:block;font-size:22px;margin-bottom:2px;filter:grayscale(.6)}.tab.active{color:var(--primary);font-weight:700}.tab.active span{filter:none;transform:translateY(-1px)}
+.word-card{min-height:280px;border-radius:26px;background:linear-gradient(145deg,var(--card),var(--bg));border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;position:relative}
+.word{font-size:44px;font-weight:850;margin:6px 0}.phonetic{color:var(--sub);font-size:17px;margin-bottom:20px}.meaning{font-size:23px;line-height:1.6;font-weight:700}.example{font-size:14px;color:var(--sub);margin-top:16px;line-height:1.7}
+.speak{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;background:var(--bg);font-size:20px}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--primary2));border-radius:99px;transition:.3s}
+.muted{color:var(--sub);font-size:13px;line-height:1.6}.center{text-align:center}
+.timer{font-size:64px;font-weight:850;letter-spacing:2px;text-align:center;margin:24px 0 4px;font-variant-numeric:tabular-nums}.timer-label{text-align:center;color:var(--sub);margin-bottom:24px}
+.ring{width:210px;height:210px;margin:12px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--primary) var(--p,0%),var(--line) 0);position:relative}
+.ring:before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--card)}.ring>div{position:relative}
+.field{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:14px;padding:12px 14px;outline:none}.field:focus{border-color:var(--primary)}textarea.field{min-height:78px;resize:vertical}
+label{display:block;font-size:13px;color:var(--sub);margin:12px 0 6px}
+.mistake{border-left:4px solid var(--red);padding-left:12px;margin:14px 0}.mistake b{font-size:16px}.mistake p{margin:6px 0;font-size:14px;line-height:1.6}.tag{display:inline-block;background:var(--bg);border-radius:8px;padding:3px 8px;font-size:11px;color:var(--sub);margin-right:5px}
+.reward{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.reward:last-child{border:0}.reward .emoji{font-size:30px}.reward-info{flex:1}.reward-info b{display:block}.reward-info span{font-size:12px;color:var(--sub)}
+.empty{text-align:center;padding:34px 12px;color:var(--sub)}.empty span{font-size:42px;display:block;margin-bottom:10px}
+.toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-80px);background:#252833;color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;z-index:99;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.2);white-space:nowrap}.toast.show{transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:none;align-items:flex-end;justify-content:center}.modal.show{display:flex}.sheet{background:var(--card);width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto}.sheet h3{margin:0 0 12px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:80;display:grid;place-items:center;font-size:76px;animation:pop .9s ease forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}30%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.5) translateY(-30px)}}
+.update{position:fixed;left:16px;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:40;max-width:488px;margin:auto;background:var(--text);color:var(--bg);border-radius:16px;padding:12px 14px;display:none;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow);font-size:14px}.update.show{display:flex}.update button{background:var(--primary);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;white-space:nowrap}
+@media (display-mode:standalone){header,.tabbar{backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(max-width:360px){.word{font-size:38px}.timer{font-size:54px}main{padding-left:12px;padding-right:12px}}
+</style>
+</head>
+<body>
+<header><div class="hrow"><div class="title" id="pageTitle">成长岛</div><button class="pill" id="scorePill" onclick="go('rewards')">⭐ <span id="scoreTop">0</span> 分</button></div></header>
+<main>
+<!-- 首页：打卡 -->
+<section class="view active" id="view-home">
+  <div class="card hero"><h2 id="greeting">今天也一起加油呀！</h2><p><span id="todayText"></span><br>完成小任务，攒下大进步。</p><div class="stats"><div class="stat"><b id="doneCount">0/5</b><span>今日完成</span></div><div class="stat"><b id="streak">0</b><span>连续打卡</span></div><div class="stat"><b id="todayScore">0</b><span>今日得分</span></div></div></div>
+  <div id="backupNotice"></div>
+  <div class="section-title"><h3>📋 今日任务</h3><span>点圆圈就能打卡</span></div>
+  <div class="card" id="taskList"></div>
+  <div class="section-title"><h3>🧰 学习工具</h3><span>选择一个开始</span></div>
+  <div class="grid2">
+    <button class="tool" onclick="go('words')"><span class="ico">🔤</span><b>单词卡片</b><span>五年级核心词</span></button>
+    <button class="tool" onclick="go('timer')"><span class="ico">⏱️</span><b>专注番茄钟</b><span>25 分钟专心学</span></button>
+    <button class="tool" onclick="openMistakeModal()"><span class="ico">✏️</span><b>记一道错题</b><span>下次不再错</span></button>
+    <button class="tool" onclick="go('rewards')"><span class="ico">🎁</span><b>奖励商城</b><span>积分换小心愿</span></button>
+  </div>
+</section>
+<!-- 单词 -->
+<section class="view" id="view-words">
+  <div class="section-title"><h3>🔤 单词卡片</h3><span id="wordIndex">1 / 12</span></div>
+  <div class="progress"><i id="wordProgress"></i></div>
+  <div style="height:14px"></div>
+  <div class="word-card" id="wordCard"><button class="speak" onclick="speakWord()" aria-label="朗读">🔊</button><div class="muted">先来认识这个词</div><div class="word" id="wordEn"></div><div class="phonetic" id="wordPh"></div><div id="wordAnswer" style="display:none"><div class="meaning" id="wordCn"></div><div class="example" id="wordEx"></div></div><button class="btn secondary" id="flipBtn" onclick="flipWord()">点一下看意思</button></div>
+  <div style="height:14px"></div>
+  <div class="row"><button class="btn secondary grow" onclick="rateWord(false)">😵 还不熟</button><button class="btn green grow" onclick="rateWord(true)">😄 认识了 +2</button></div>
+  <p class="muted center">发音调用设备朗读；词库是原型示例，之后可按课本单元替换。</p>
+</section>
+<!-- 错题 -->
+<section class="view" id="view-mistakes">
+  <div class="section-title"><h3>📕 我的错题本</h3><button class="btn small" onclick="openMistakeModal()">＋ 记错题</button></div>
+  <div class="card" id="mistakeList"></div>
+</section>
+<!-- 番茄钟 -->
+<section class="view" id="view-timer">
+  <div class="card"><div class="section-title" style="margin-top:0"><h3>⏱️ 专注番茄钟</h3><span>学习 25 分钟</span></div><div class="ring" id="timerRing"><div><div class="timer" id="timerText">25:00</div><div class="timer-label" id="timerLabel">准备好就开始</div></div></div><div class="row"><button class="btn grow" id="timerBtn" onclick="toggleTimer()">开始专注</button><button class="btn secondary" onclick="resetTimer()">重置</button></div><p class="muted center" style="margin-bottom:0">完成一次专注可得 10 积分。计时期间切到后台，网页可能暂停。</p></div>
+  <div class="card"><b>🎧 专注小约定</b><p class="muted">桌面只留这一科要用的书本文具；不会的题先标记，等番茄钟结束再问。</p></div>
+</section>
+<!-- 奖励 -->
+<section class="view" id="view-rewards">
+  <div class="card hero"><h2>🎁 奖励商城</h2><p>现在的积分</p><div style="font-size:46px;font-weight:850;margin-top:6px">⭐ <span id="scoreBig">0</span></div></div>
+  <div class="section-title"><h3>小心愿</h3><span>和家长商量后兑换</span></div>
+  <div class="card" id="rewardList"></div>
+  <button class="btn secondary" style="width:100%" onclick="openRewardModal()">＋ 添加一个家庭奖励</button>
+  <p class="muted center">兑换只是本机记录，记得告诉爸爸妈妈哦。</p>
+</section>
+</main>
+<nav class="tabbar"><div class="tabs">
+<button class="tab active" data-v="home" onclick="go('home')"><span>🏠</span>打卡</button>
+<button class="tab" data-v="words" onclick="go('words')"><span>🔤</span>单词</button>
+<button class="tab" data-v="mistakes" onclick="go('mistakes')"><span>📕</span>错题</button>
+<button class="tab" data-v="timer" onclick="go('timer')"><span>⏱️</span>专注</button>
+<button class="tab" data-v="rewards" onclick="go('rewards')"><span>🎁</span>奖励</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+<div class="update" id="updateBar"><span>发现新版本，更新后学习记录仍会保留。</span><button onclick="location.reload()">点这里更新</button></div>
+<!-- 记错题弹层 -->
+<div class="modal" id="mistakeModal" onclick="if(event.target===this)closeModal('mistakeModal')"><div class="sheet"><h3>✏️ 记一道错题</h3><label>科目</label><select class="field" id="mSubject"><option>数学</option><option>语文</option><option>英语</option><option>其他</option></select><label>题目（简单写一句）</label><textarea class="field" id="mTitle" placeholder="例：36 ÷ 0.4 的商是多少？"></textarea><label>错因 / 正确方法</label><textarea class="field" id="mNote" placeholder="例：除数是小数，先同时扩大 10 倍再算。"></textarea><div class="row" style="margin-top:16px"><button class="btn secondary grow" onclick="closeModal('mistakeModal')">取消</button><button class="btn grow" onclick="saveMistake()">保存错题</button></div></div></div>
+<!-- 加奖励弹层 -->
+<div class="modal" id="rewardModal" onclick="if(event.target===this)closeModal('rewardModal')"><div class="sheet"><h3>🎁 添加家庭奖励</h3><label>奖励名称</label><input class="field" id="rName" placeholder="例：周末去公园"><label>需要积分</label><input class="field" id="rCost" type="number" min="1" value="50"><div class="row" style="margin-top:16px"><button class="btn secondary grow" onclick="closeModal('rewardModal')">取消</button><button class="btn grow" onclick="saveReward()">添加</button></div></div></div>
+<script>
+/* ===== 数据：仅保存在本机 localStorage ===== */
+const KEY='growth-island-proto-v1';
+const defaults={score:0,records:{},mistakes:[],rewards:[{id:1,icon:'📺',name:'看动画 30 分钟',cost:50},{id:2,icon:'🍦',name:'选一个喜欢的冰淇淋',cost:80},{id:3,icon:'🏞️',name:'周末家庭出游',cost:200}],lastBackup:0,wordIndex:0};
+let db=load();
+const tasks=[{id:'chinese',icon:'📖',name:'语文阅读',desc:'课外阅读 20 分钟',points:10},{id:'math',icon:'🧮',name:'数学练习',desc:'完成当天练习并检查',points:10},{id:'english',icon:'🔤',name:'英语学习',desc:'单词或课文 15 分钟',points:10},{id:'reading',icon:'📚',name:'大声朗读',desc:'课文或故事 10 分钟',points:5},{id:'sport',icon:'🏃',name:'运动时间',desc:'跳绳、跑步或打球',points:5}];
+const words=[['apple','/ˈæp.l/','苹果','I eat an apple every day.'],['library','/ˈlaɪ.brer.i/','图书馆','We read books in the library.'],['science','/ˈsaɪ.əns/','科学','Science is my favourite subject.'],['clever','/ˈklev.ər/','聪明的','The clever boy solved the problem.'],['between','/bɪˈtwiːn/','在……之间','The bank is between the two shops.'],['hobby','/ˈhɒb.i/','业余爱好','My hobby is collecting stamps.'],['future','/ˈfjuː.tʃər/','将来','What do you want to be in the future?'],['healthy','/ˈhel.θi/','健康的','Running helps us stay healthy.'],['festival','/ˈfes.tɪ.vəl/','节日','The Spring Festival is coming.'],['invite','/ɪnˈvaɪt/','邀请','I will invite my friends to my party.'],['museum','/mjuˈziː.əm/','博物馆','There are many old things in the museum.'],['delicious','/dɪˈlɪʃ.əs/','美味的','The noodles taste delicious.']];
+function load(){try{return Object.assign({},defaults,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return {...defaults}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderTop()}
+function dateKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function todayRec(){if(!db.records[dateKey()])db.records[dateKey()]={tasks:[],earned:0};return db.records[dateKey()]}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el.t);el.t=setTimeout(()=>el.classList.remove('show'),1800)}
+function celebrate(icon='🎉'){const e=document.createElement('div');e.className='confetti';e.textContent=icon;document.body.appendChild(e);setTimeout(()=>e.remove(),950)}
+function renderTop(){document.getElementById('scoreTop').textContent=db.score;document.getElementById('scoreBig').textContent=db.score}
+const titles={home:'成长岛',words:'单词卡片',mistakes:'错题本',timer:'专注时间',rewards:'奖励商城'};
+function go(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('active',e.id==='view-'+v));document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('active',e.dataset.v===v));document.getElementById('pageTitle').textContent=titles[v];window.scrollTo(0,0);if(v==='home')renderHome();if(v==='words')renderWord();if(v==='mistakes')renderMistakes();if(v==='rewards')renderRewards()}
+function renderHome(){const r=todayRec();document.getElementById('todayText').textContent=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});document.getElementById('doneCount').textContent=r.tasks.length+'/'+tasks.length;document.getElementById('todayScore').textContent=r.earned;document.getElementById('streak').textContent=calcStreak();document.getElementById('taskList').innerHTML=tasks.map(t=>{const done=r.tasks.includes(t.id);return `<div class="task"><button class="check ${done?'done':''}" onclick="toggleTask('${t.id}')">${done?'✓':t.icon}</button><div class="task-info"><b><span>${t.name}</span></b><span>${t.desc}</span></div><span class="points">+${t.points} 分</span></div>`}).join('');const days=db.lastBackup?Math.floor((Date.now()-db.lastBackup)/86400000):null;document.getElementById('backupNotice').innerHTML=days===null?'<div class="notice">💾 数据只保存在这台设备。用过几天后，请点底部「打卡」页长按标题导出备份（原型演示）。</div>':days>=7?`<div class="notice">💾 距上次备份 ${days} 天，建议导出备份。</div>`:''}
+function toggleTask(id){const r=todayRec(),t=tasks.find(x=>x.id===id),i=r.tasks.indexOf(id);if(i>=0){r.tasks.splice(i,1);db.score-=t.points;r.earned-=t.points;toast('已取消打卡')}else{r.tasks.push(id);db.score+=t.points;r.earned+=t.points;celebrate('🌟');toast(`太棒啦！获得 ${t.points} 积分`)}save();renderHome()}
+function calcStreak(){let n=0,d=new Date();for(let i=0;i<365;i++){const rec=db.records[dateKey(d)];if(rec&&rec.tasks.length>0)n++;else if(i>0)break;else{ }d.setDate(d.getDate()-1)}return n}
+/* 单词卡 */
+let flipped=false;
+function renderWord(){const i=db.wordIndex%words.length,w=words[i];flipped=false;document.getElementById('wordIndex').textContent=(i+1)+' / '+words.length;document.getElementById('wordProgress').style.width=((i+1)/words.length*100)+'%';document.getElementById('wordEn').textContent=w[0];document.getElementById('wordPh').textContent=w[1];document.getElementById('wordCn').textContent=w[2];document.getElementById('wordEx').textContent=w[3];document.getElementById('wordAnswer').style.display='none';document.getElementById('flipBtn').textContent='点一下看意思'}
+function flipWord(){flipped=!flipped;document.getElementById('wordAnswer').style.display=flipped?'block':'none';document.getElementById('flipBtn').textContent=flipped?'收起意思':'点一下看意思'}
+function speakWord(){const w=words[db.wordIndex%words.length][0];if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.82;speechSynthesis.speak(u)}else toast('这台设备暂不支持朗读')}
+function rateWord(known){if(known){db.score+=2;todayRec().earned+=2;toast('认识啦，+2 积分')}else toast('没关系，再出现一次');db.wordIndex=(db.wordIndex+1)%words.length;save();renderWord()}
+/* 错题 */
+function openMistakeModal(){document.getElementById('mistakeModal').classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function saveMistake(){const title=document.getElementById('mTitle').value.trim(),note=document.getElementById('mNote').value.trim();if(!title)return toast('先写一下题目哦');db.mistakes.unshift({id:Date.now(),subject:document.getElementById('mSubject').value,title,note,done:false});document.getElementById('mTitle').value='';document.getElementById('mNote').value='';save();closeModal('mistakeModal');go('mistakes');toast('错题收好啦')}
+function renderMistakes(){const el=document.getElementById('mistakeList');if(!db.mistakes.length){el.innerHTML='<div class="empty"><span>📭</span>还没有错题，去记第一道吧</div>';return}el.innerHTML=db.mistakes.map(m=>`<div class="mistake" style="${m.done?'opacity:.55;border-color:var(--green)':''}"><span class="tag">${m.subject}</span>${m.done?'<span class="tag">已掌握</span>':''}<b><span>${esc(m.title)}</span></b><p>${esc(m.note||'还没写错因')}</p><div class="row"><button class="btn small secondary" onclick="toggleMistake(${m.id})">${m.done?'再复习':'✓ 我会了'}</button><button class="btn small secondary" onclick="delMistake(${m.id})">删除</button></div></div>`).join('')}
+function toggleMistake(id){const m=db.mistakes.find(x=>x.id===id);m.done=!m.done;if(m.done){db.score+=5;celebrate('🏅');toast('攻克错题，+5 积分')}save();renderMistakes()}
+function delMistake(id){db.mistakes=db.mistakes.filter(x=>x.id!==id);save();renderMistakes()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+/* 番茄钟 */
+let total=25*60,left=total,timerId=null;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function drawTimer(){document.getElementById('timerText').textContent=fmt(left);document.getElementById('timerRing').style.setProperty('--p',((total-left)/total*100)+'%')}
+function toggleTimer(){if(timerId){clearInterval(timerId);timerId=null;document.getElementById('timerBtn').textContent='继续专注';document.getElementById('timerLabel').textContent='已暂停';return}timerId=setInterval(()=>{left--;drawTimer();if(left<=0){clearInterval(timerId);timerId=null;db.score+=10;todayRec().earned+=10;save();celebrate('🏆');toast('完成专注，+10 积分');document.getElementById('timerLabel').textContent='完成啦，休息一下吧';document.getElementById('timerBtn').textContent='开始专注';left=total;drawTimer()}},1000);document.getElementById('timerBtn').textContent='暂停';document.getElementById('timerLabel').textContent='正在专注，别走神哦'}
+function resetTimer(){clearInterval(timerId);timerId=null;left=total;drawTimer();document.getElementById('timerBtn').textContent='开始专注';document.getElementById('timerLabel').textContent='准备好就开始'}
+/* 奖励 */
+function renderRewards(){renderTop();document.getElementById('rewardList').innerHTML=db.rewards.map(r=>`<div class="reward"><span class="emoji">${r.icon||'🎁'}</span><div class="reward-info"><b><span>${esc(r.name)}</span></b><span>需要 ${r.cost} 积分</span></div><button class="btn small ${db.score>=r.cost?'orange':'secondary'}" onclick="redeem(${r.id})">兑换</button></div>`).join('')}
+function redeem(id){const r=db.rewards.find(x=>x.id===id);if(db.score<r.cost)return toast(`还差 ${r.cost-db.score} 积分，继续加油`);if(!confirm(`用 ${r.cost} 积分兑换「${r.name}」吗？`))return;db.score-=r.cost;save();renderRewards();celebrate('🎁');toast('兑换成功，记得告诉家长')}
+function openRewardModal(){document.getElementById('rewardModal').classList.add('show')}
+function saveReward(){const name=document.getElementById('rName').value.trim(),cost=parseInt(document.getElementById('rCost').value);if(!name||!cost)return toast('把名称和积分填好哦');db.rewards.push({id:Date.now(),icon:'🎁',name,cost});save();closeModal('rewardModal');document.getElementById('rName').value='';renderRewards();toast('新奖励添加好啦')}
+/* 备份：长按首页标题导出；导入通过控制台入口后续完善，这里保留标准函数 */
+function exportBackup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='备份_'+dateKey()+'.json';a.click();URL.revokeObjectURL(a.href);db.lastBackup=Date.now();save();renderHome();toast('备份文件已导出')}
+let pressTimer;document.getElementById('pageTitle').addEventListener('pointerdown',()=>{pressTimer=setTimeout(exportBackup,800)});['pointerup','pointerleave','pointercancel'].forEach(e=>document.getElementById('pageTitle').addEventListener(e,()=>clearTimeout(pressTimer)));
+/* PWA：离线缓存与新版提示；仅在 http(s) 托管时启用 */
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(reg=>{
+    reg.addEventListener('updatefound',()=>{const worker=reg.installing;if(!worker)return;worker.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller)document.getElementById('updateBar').classList.add('show')})});
+  }).catch(()=>{}));
+  let refreshed=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshed)return;refreshed=true;location.reload()});
+}
+renderTop();renderHome();drawTimer();
+</script>
+</body>
+</html>
