@@ -74,6 +74,13 @@ label{display:block;font-size:13px;color:var(--sub);margin:12px 0 6px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:none;align-items:flex-end;justify-content:center}.modal.show{display:flex}.sheet{background:var(--card);width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto}.sheet h3{margin:0 0 12px}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:80;display:grid;place-items:center;font-size:76px;animation:pop .9s ease forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}30%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.5) translateY(-30px)}}
 .update{position:fixed;left:16px;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:40;max-width:488px;margin:auto;background:var(--text);color:var(--bg);border-radius:16px;padding:12px 14px;display:none;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow);font-size:14px}.update.show{display:flex}.update button{background:var(--primary);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;white-space:nowrap}.update button:disabled{opacity:.6}
+.updmask{position:fixed;inset:0;z-index:96;background:rgba(18,28,23,.55);display:none;align-items:center;justify-content:center;padding:24px}
+.updmask.show{display:flex}
+.updbox{background:#fff;border-radius:20px;padding:26px 30px;text-align:center;box-shadow:0 22px 60px rgba(0,0,0,.28);min-width:210px}
+.updbox b{display:block;font-size:16px;margin:14px 0 6px;color:#1e2a24}
+.updbox span{font-size:12.5px;color:#77837c}
+.spin{width:34px;height:34px;margin:0 auto;border-radius:50%;border:3px solid #e6efea;border-top-color:#2f9e7e;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 @media (display-mode:standalone){header,.tabbar{backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(max-width:360px){.word{font-size:38px}.timer{font-size:54px}main{padding-left:12px;padding-right:12px}}
 </style>
@@ -132,6 +139,7 @@ label{display:block;font-size:13px;color:var(--sub);margin:12px 0 6px}
 <button class="tab" data-v="timer" onclick="go('timer')"><span>⏱️</span>专注</button>
 <button class="tab" data-v="rewards" onclick="go('rewards')"><span>🎁</span>奖励</button>
 </div></nav>
+<div class="updmask" id="updMask"><div class="updbox"><div class="spin"></div><b>正在更新…</b><span>马上就好，学习记录不会丢</span></div></div>
 <div class="toast" id="toast"></div>
 <div class="update" id="updateBar"><span id="updTxt">发现新版本，更新后学习记录仍会保留。</span><button id="updBtn" onclick="doUpdate()">点这里更新</button></div>
 <!-- 记错题弹层 -->
@@ -190,14 +198,15 @@ function doUpdate(){
   const btn=document.getElementById('updBtn'), txt=document.getElementById('updTxt');
   if(btn){btn.disabled=true;btn.textContent='更新中…';}
   if(txt)txt.textContent='正在更新，马上好…';
+  document.getElementById('updMask').classList.add('show');
   sessionStorage.setItem('island-updated','1');
   const reload=(ms)=>setTimeout(()=>location.reload(),ms);
   if(!('serviceWorker' in navigator)){reload(900);return;}
   navigator.serviceWorker.getRegistration().then(reg=>{
     try{if(reg&&reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});}catch(e){}
     try{if(reg&&reg.update)reg.update().catch(()=>{});}catch(e){}
-    reload(1600);
-  }).catch(()=>reload(1600));
+    reload(2000);
+  }).catch(()=>reload(2000));
 }
 function checkUpdate(){
   if(!navigator.onLine){toast('现在没有网络，连上再试',null,2600);return;}
