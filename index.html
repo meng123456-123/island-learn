@@ -31,8 +31,20 @@ main{padding:16px 16px calc(92px + env(safe-area-inset-bottom))}
 .view{display:none;animation:fade .18s ease}.view.active{display:block}
 @keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
 .card{background:var(--card);border-radius:22px;padding:18px;box-shadow:var(--shadow);border:1px solid var(--line);margin-bottom:14px}
+.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.section-title h3 .ic{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:6px;color:var(--primary)}
+.tool .ico .ic{width:30px;height:30px;margin:0 auto 7px;color:var(--primary);stroke-width:1.6}
+.check .ic{width:22px;height:22px;stroke-width:2.2}
+.speak .ic{width:20px;height:20px;margin:0 auto}
+.tab span .ic{width:22px;height:22px;margin:0 auto 2px}
+.reward .emoji .ic{width:30px;height:30px;color:var(--primary)}
+.empty span .ic{width:42px;height:42px;margin:0 auto 10px;stroke-width:1.4;color:#c6bff0}
+.hero .ic,.card b .ic,.pill .ic{display:inline-block;width:15px;height:15px;vertical-align:-3px;margin-right:5px;stroke-width:1.9}
+.hero h2 .ic{width:19px;height:19px;vertical-align:-3px;margin-right:6px}
+.notice .ic{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:4px;stroke-width:1.9}
+.confetti svg{width:76px;height:76px;color:var(--primary);stroke-width:1.4}
 .hero{background:linear-gradient(135deg,#7567eb,#9b8cf4);color:#fff;border:0;position:relative;overflow:hidden}
-.hero:after{content:"🌱";position:absolute;right:16px;bottom:-12px;font-size:86px;opacity:.22}
+.hero:after{content:"";position:absolute;right:-10px;bottom:-10px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.22),rgba(255,255,255,0))}
 .hero h2{margin:0 0 6px;font-size:22px}.hero p{margin:0;opacity:.9;font-size:14px;line-height:1.6}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
 .stat{background:rgba(255,255,255,.16);border-radius:16px;padding:10px;text-align:center}
@@ -86,46 +98,46 @@ label{display:block;font-size:13px;color:var(--sub);margin:12px 0 6px}
 </style>
 </head>
 <body>
-<header><div class="hrow"><div class="title" id="pageTitle">成长岛</div><button class="pill" id="scorePill" onclick="go('rewards')">⭐ <span id="scoreTop">0</span> 分</button></div></header>
+<header><div class="hrow"><div class="title" id="pageTitle">成长岛</div><button class="pill" id="scorePill" onclick="go('rewards')"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span id="scoreTop">0</span> 分</button></div></header>
 <main>
 <!-- 首页：打卡 -->
 <section class="view active" id="view-home">
   <div class="card hero"><h2 id="greeting">今天也一起加油呀！</h2><p><span id="todayText"></span><br>完成小任务，攒下大进步。</p><div class="stats"><div class="stat"><b id="doneCount">0/5</b><span>今日完成</span></div><div class="stat"><b id="streak">0</b><span>连续打卡</span></div><div class="stat"><b id="todayScore">0</b><span>今日得分</span></div></div></div>
   <div id="backupNotice"></div>
-  <div class="section-title"><h3>📋 今日任务</h3><span>点圆圈就能打卡</span></div>
+  <div class="section-title"><h3><svg class="ic" viewBox="0 0 24 24"><path d="M8.2 6.6h12M8.2 12h12M8.2 17.4h12"/><circle cx="4.3" cy="6.6" r="1.1"/><circle cx="4.3" cy="12" r="1.1"/><circle cx="4.3" cy="17.4" r="1.1"/></svg>今日任务</h3><span>点圆圈就能打卡</span></div>
   <div class="card" id="taskList"></div>
-  <div class="section-title"><h3>🧰 学习工具</h3><span>选择一个开始</span></div>
+  <div class="section-title"><h3><svg class="ic" viewBox="0 0 24 24"><path d="M15.4 3.6a4 4 0 0 0-4.9 5.2l-6.4 6.4a2 2 0 0 0 2.8 2.8l6.4-6.4a4 4 0 0 0 5.2-4.9l-2.4 2.4-2.6-.5-.5-2.6z"/></svg>学习工具</h3><span>选择一个开始</span></div>
   <div class="grid2">
-    <button class="tool" onclick="go('words')"><span class="ico">🔤</span><b>单词卡片</b><span>五年级核心词</span></button>
+    <button class="tool" onclick="go('words')"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.2"/><path d="M8 9.6h8M8 13.4h5"/></svg></span><b>单词卡片</b><span>五年级核心词</span></button>
     <button class="tool" onclick="go('timer')"><span class="ico">⏱️</span><b>专注番茄钟</b><span>25 分钟专心学</span></button>
-    <button class="tool" onclick="openMistakeModal()"><span class="ico">✏️</span><b>记一道错题</b><span>下次不再错</span></button>
-    <button class="tool" onclick="go('rewards')"><span class="ico">🎁</span><b>奖励商城</b><span>积分换小心愿</span></button>
+    <button class="tool" onclick="openMistakeModal()"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M4.5 19.5l.8-3.8L16.4 4.6a2 2 0 0 1 2.8 2.8L8.3 18.7z"/><path d="M14.6 6.4l3 3"/></svg></span><b>记一道错题</b><span>下次不再错</span></button>
+    <button class="tool" onclick="go('rewards')"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><rect x="3.4" y="9" width="17.2" height="11.4" rx="2"/><path d="M3.4 13.2h17.2"/><path d="M12 9v11.4"/><path d="M12 9C10.6 6 9.4 4.6 8 4.6a2.2 2.2 0 0 0 0 4.4z"/><path d="M12 9c1.4-3 2.6-4.4 4-4.4a2.2 2.2 0 0 1 0 4.4z"/></svg></span><b>奖励商城</b><span>积分换小心愿</span></button>
   </div>
   <p class="muted center" style="margin-top:18px"><a href="javascript:refreshApp()" style="color:inherit;text-decoration:underline">刷新页面</a> · 功能有更新时点一下就到最新</p>
 </section>
 <!-- 单词 -->
 <section class="view" id="view-words">
-  <div class="section-title"><h3>🔤 单词卡片</h3><span id="wordIndex">1 / 12</span></div>
+  <div class="section-title"><h3><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.2"/><path d="M8 9.6h8M8 13.4h5"/></svg>单词卡片</h3><span id="wordIndex">1 / 12</span></div>
   <div class="progress"><i id="wordProgress"></i></div>
   <div style="height:14px"></div>
-  <div class="word-card" id="wordCard"><button class="speak" onclick="speakWord()" aria-label="朗读">🔊</button><div class="muted">先来认识这个词</div><div class="word" id="wordEn"></div><div class="phonetic" id="wordPh"></div><div id="wordAnswer" style="display:none"><div class="meaning" id="wordCn"></div><div class="example" id="wordEx"></div></div><button class="btn secondary" id="flipBtn" onclick="flipWord()">点一下看意思</button></div>
+  <div class="word-card" id="wordCard"><button class="speak" onclick="speakWord()" aria-label="朗读"><svg class="ic" viewBox="0 0 24 24"><path d="M4.5 9.6h3.4L13 5.4v13.2L7.9 14.4H4.5z"/><path d="M16.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M19 6a8.4 8.4 0 0 1 0 12"/></svg></button><div class="muted">先来认识这个词</div><div class="word" id="wordEn"></div><div class="phonetic" id="wordPh"></div><div id="wordAnswer" style="display:none"><div class="meaning" id="wordCn"></div><div class="example" id="wordEx"></div></div><button class="btn secondary" id="flipBtn" onclick="flipWord()">点一下看意思</button></div>
   <div style="height:14px"></div>
-  <div class="row"><button class="btn secondary grow" onclick="rateWord(false)">😵 还不熟</button><button class="btn green grow" onclick="rateWord(true)">😄 认识了 +2</button></div>
+  <div class="row"><button class="btn secondary grow" onclick="rateWord(false)"><svg class="ic" viewBox="0 0 24 24"><path d="M4.6 12a7.4 7.4 0 0 1 12.6-5.2L20 9.4"/><path d="M20 4.6v4.8h-4.8"/><path d="M19.4 12A7.4 7.4 0 0 1 6.8 17.2L4 14.6"/><path d="M4 19.4v-4.8h4.8"/></svg> 还不熟</button><button class="btn green grow" onclick="rateWord(true)"><svg class="ic" viewBox="0 0 24 24"><path d="M4.5 12.4 9.6 17.5 19.5 7.2"/></svg> 认识了 +2</button></div>
   <p class="muted center">发音调用设备朗读；词库是原型示例，之后可按课本单元替换。</p>
 </section>
 <!-- 错题 -->
 <section class="view" id="view-mistakes">
-  <div class="section-title"><h3>📕 我的错题本</h3><button class="btn small" onclick="openMistakeModal()">＋ 记错题</button></div>
+  <div class="section-title"><h3><svg class="ic" viewBox="0 0 24 24"><path d="M4 5.6A2.1 2.1 0 0 1 6.1 3.5H11v17H6.1A2.1 2.1 0 0 0 4 22.5z"/><path d="M20 5.6a2.1 2.1 0 0 0-2.1-2.1H13v17h4.9a2.1 2.1 0 0 1 2.1 2.1z"/></svg>我的错题本</h3><button class="btn small" onclick="openMistakeModal()">＋ 记错题</button></div>
   <div class="card" id="mistakeList"></div>
 </section>
 <!-- 番茄钟 -->
 <section class="view" id="view-timer">
   <div class="card"><div class="section-title" style="margin-top:0"><h3>⏱️ 专注番茄钟</h3><span>学习 25 分钟</span></div><div class="ring" id="timerRing"><div><div class="timer" id="timerText">25:00</div><div class="timer-label" id="timerLabel">准备好就开始</div></div></div><div class="row"><button class="btn grow" id="timerBtn" onclick="toggleTimer()">开始专注</button><button class="btn secondary" onclick="resetTimer()">重置</button></div><p class="muted center" style="margin-bottom:0">完成一次专注可得 10 积分。计时期间切到后台，网页可能暂停。</p></div>
-  <div class="card"><b>🎧 专注小约定</b><p class="muted">桌面只留这一科要用的书本文具；不会的题先标记，等番茄钟结束再问。</p></div>
+  <div class="card"><b><svg class="ic" viewBox="0 0 24 24"><path d="M4.2 15.6v-3.2a7.8 7.8 0 0 1 15.6 0v3.2"/><rect x="3" y="14.2" width="4" height="6.2" rx="1.8"/><rect x="17" y="14.2" width="4" height="6.2" rx="1.8"/></svg>专注小约定</b><p class="muted">桌面只留这一科要用的书本文具；不会的题先标记，等番茄钟结束再问。</p></div>
 </section>
 <!-- 奖励 -->
 <section class="view" id="view-rewards">
-  <div class="card hero"><h2>🎁 奖励商城</h2><p>现在的积分</p><div style="font-size:46px;font-weight:850;margin-top:6px">⭐ <span id="scoreBig">0</span></div></div>
+  <div class="card hero"><h2><svg class="ic" viewBox="0 0 24 24"><rect x="3.4" y="9" width="17.2" height="11.4" rx="2"/><path d="M3.4 13.2h17.2"/><path d="M12 9v11.4"/><path d="M12 9C10.6 6 9.4 4.6 8 4.6a2.2 2.2 0 0 0 0 4.4z"/><path d="M12 9c1.4-3 2.6-4.4 4-4.4a2.2 2.2 0 0 1 0 4.4z"/></svg>奖励商城</h2><p>现在的积分</p><div style="font-size:46px;font-weight:850;margin-top:6px"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span id="scoreBig">0</span></div></div>
   <div class="section-title"><h3>小心愿</h3><span>和家长商量后兑换</span></div>
   <div class="card" id="rewardList"></div>
   <button class="btn secondary" style="width:100%" onclick="openRewardModal()">＋ 添加一个家庭奖励</button>
@@ -133,37 +145,73 @@ label{display:block;font-size:13px;color:var(--sub);margin:12px 0 6px}
 </section>
 </main>
 <nav class="tabbar"><div class="tabs">
-<button class="tab active" data-v="home" onclick="go('home')"><span>🏠</span>打卡</button>
-<button class="tab" data-v="words" onclick="go('words')"><span>🔤</span>单词</button>
-<button class="tab" data-v="mistakes" onclick="go('mistakes')"><span>📕</span>错题</button>
+<button class="tab active" data-v="home" onclick="go('home')"><span><svg class="ic" viewBox="0 0 24 24"><path d="M4 10.6 12 4l8 6.6V20H4z"/><path d="M9.6 20v-5.4h4.8V20"/></svg></span>打卡</button>
+<button class="tab" data-v="words" onclick="go('words')"><span><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.2"/><path d="M8 9.6h8M8 13.4h5"/></svg></span>单词</button>
+<button class="tab" data-v="mistakes" onclick="go('mistakes')"><span><svg class="ic" viewBox="0 0 24 24"><path d="M4 5.6A2.1 2.1 0 0 1 6.1 3.5H11v17H6.1A2.1 2.1 0 0 0 4 22.5z"/><path d="M20 5.6a2.1 2.1 0 0 0-2.1-2.1H13v17h4.9a2.1 2.1 0 0 1 2.1 2.1z"/></svg></span>错题</button>
 <button class="tab" data-v="timer" onclick="go('timer')"><span>⏱️</span>专注</button>
-<button class="tab" data-v="rewards" onclick="go('rewards')"><span>🎁</span>奖励</button>
+<button class="tab" data-v="rewards" onclick="go('rewards')"><span><svg class="ic" viewBox="0 0 24 24"><rect x="3.4" y="9" width="17.2" height="11.4" rx="2"/><path d="M3.4 13.2h17.2"/><path d="M12 9v11.4"/><path d="M12 9C10.6 6 9.4 4.6 8 4.6a2.2 2.2 0 0 0 0 4.4z"/><path d="M12 9c1.4-3 2.6-4.4 4-4.4a2.2 2.2 0 0 1 0 4.4z"/></svg></span>奖励</button>
 </div></nav>
 <div class="updmask" id="updMask"><div class="updbox"><div class="spin"></div><b>正在更新…</b><span>马上就好，学习记录不会丢</span></div></div>
 <div class="toast" id="toast"></div>
 <div class="update" id="updateBar"><span id="updTxt">发现新版本，更新后学习记录仍会保留。</span><button id="updBtn" onclick="doUpdate()">点这里更新</button></div>
 <!-- 记错题弹层 -->
-<div class="modal" id="mistakeModal" onclick="if(event.target===this)closeModal('mistakeModal')"><div class="sheet"><h3>✏️ 记一道错题</h3><label>科目</label><select class="field" id="mSubject"><option>数学</option><option>语文</option><option>英语</option><option>其他</option></select><label>题目（简单写一句）</label><textarea class="field" id="mTitle" placeholder="例：36 ÷ 0.4 的商是多少？"></textarea><label>错因 / 正确方法</label><textarea class="field" id="mNote" placeholder="例：除数是小数，先同时扩大 10 倍再算。"></textarea><div class="row" style="margin-top:16px"><button class="btn secondary grow" onclick="closeModal('mistakeModal')">取消</button><button class="btn grow" onclick="saveMistake()">保存错题</button></div></div></div>
+<div class="modal" id="mistakeModal" onclick="if(event.target===this)closeModal('mistakeModal')"><div class="sheet"><h3><svg class="ic" viewBox="0 0 24 24"><path d="M4.5 19.5l.8-3.8L16.4 4.6a2 2 0 0 1 2.8 2.8L8.3 18.7z"/><path d="M14.6 6.4l3 3"/></svg>记一道错题</h3><label>科目</label><select class="field" id="mSubject"><option>数学</option><option>语文</option><option>英语</option><option>其他</option></select><label>题目（简单写一句）</label><textarea class="field" id="mTitle" placeholder="例：36 ÷ 0.4 的商是多少？"></textarea><label>错因 / 正确方法</label><textarea class="field" id="mNote" placeholder="例：除数是小数，先同时扩大 10 倍再算。"></textarea><div class="row" style="margin-top:16px"><button class="btn secondary grow" onclick="closeModal('mistakeModal')">取消</button><button class="btn grow" onclick="saveMistake()">保存错题</button></div></div></div>
 <!-- 加奖励弹层 -->
-<div class="modal" id="rewardModal" onclick="if(event.target===this)closeModal('rewardModal')"><div class="sheet"><h3>🎁 添加家庭奖励</h3><label>奖励名称</label><input class="field" id="rName" placeholder="例：周末去公园"><label>需要积分</label><input class="field" id="rCost" type="number" min="1" value="50"><div class="row" style="margin-top:16px"><button class="btn secondary grow" onclick="closeModal('rewardModal')">取消</button><button class="btn grow" onclick="saveReward()">添加</button></div></div></div>
+<div class="modal" id="rewardModal" onclick="if(event.target===this)closeModal('rewardModal')"><div class="sheet"><h3><svg class="ic" viewBox="0 0 24 24"><rect x="3.4" y="9" width="17.2" height="11.4" rx="2"/><path d="M3.4 13.2h17.2"/><path d="M12 9v11.4"/><path d="M12 9C10.6 6 9.4 4.6 8 4.6a2.2 2.2 0 0 0 0 4.4z"/><path d="M12 9c1.4-3 2.6-4.4 4-4.4a2.2 2.2 0 0 1 0 4.4z"/></svg>添加家庭奖励</h3><label>奖励名称</label><input class="field" id="rName" placeholder="例：周末去公园"><label>需要积分</label><input class="field" id="rCost" type="number" min="1" value="50"><div class="row" style="margin-top:16px"><button class="btn secondary grow" onclick="closeModal('rewardModal')">取消</button><button class="btn grow" onclick="saveReward()">添加</button></div></div></div>
 <script>
 /* ===== 数据：仅保存在本机 localStorage ===== */
 const KEY='growth-island-proto-v1';
-const defaults={score:0,records:{},mistakes:[],rewards:[{id:1,icon:'📺',name:'看动画 30 分钟',cost:50},{id:2,icon:'🍦',name:'选一个喜欢的冰淇淋',cost:80},{id:3,icon:'🏞️',name:'周末家庭出游',cost:200}],lastBackup:0,wordIndex:0};
+
+/* ================= 线性图标（扁平化） ================= */
+const IC={
+ list:'<path d="M8.2 6.6h12M8.2 12h12M8.2 17.4h12"/><circle cx="4.3" cy="6.6" r="1.1"/><circle cx="4.3" cy="12" r="1.1"/><circle cx="4.3" cy="17.4" r="1.1"/>',
+ tools:'<path d="M15.4 3.6a4 4 0 0 0-4.9 5.2l-6.4 6.4a2 2 0 0 0 2.8 2.8l6.4-6.4a4 4 0 0 0 5.2-4.9l-2.4 2.4-2.6-.5-.5-2.6z"/>',
+ word:'<rect x="4" y="5" width="16" height="14" rx="2.2"/><path d="M8 9.6h8M8 13.4h5"/>',
+ pen:'<path d="M4.5 19.5l.8-3.8L16.4 4.6a2 2 0 0 1 2.8 2.8L8.3 18.7z"/><path d="M14.6 6.4l3 3"/>',
+ gift:'<rect x="3.4" y="9" width="17.2" height="11.4" rx="2"/><path d="M3.4 13.2h17.2"/><path d="M12 9v11.4"/><path d="M12 9C10.6 6 9.4 4.6 8 4.6a2.2 2.2 0 0 0 0 4.4z"/><path d="M12 9c1.4-3 2.6-4.4 4-4.4a2.2 2.2 0 0 1 0 4.4z"/>',
+ book:'<path d="M4 5.6A2.1 2.1 0 0 1 6.1 3.5H11v17H6.1A2.1 2.1 0 0 0 4 22.5z"/><path d="M20 5.6a2.1 2.1 0 0 0-2.1-2.1H13v17h4.9a2.1 2.1 0 0 1 2.1 2.1z"/>',
+ math:'<rect x="5" y="3.6" width="14" height="16.8" rx="2.4"/><rect x="8" y="6.6" width="8" height="3.4" rx="1"/><path d="M8.8 14h.01M12 14h.01M15.2 14h.01M8.8 17.4h.01M12 17.4h.01M15.2 17.4h.01"/>',
+ run:'<circle cx="14.6" cy="5.4" r="2"/><path d="M9.4 20.4l2.4-4.6-2.6-2.6.9-4.2 3.3 2 2.6.6"/><path d="M6.6 11.2 9 9.6M14.2 14.6l3.4 1.4 2 4.4"/>',
+ star:'<path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>',
+ save:'<path d="M5 5.4h10.4L19 9v9.6a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8.6 5.4v4.2h6.2V5.4"/><rect x="8.4" y="13.4" width="7.2" height="6.2"/>',
+ inbox:'<path d="M4 13.6 6.2 5h11.6L20 13.6"/><path d="M4 13.6h4.2l1.2 2.6h5.2l1.2-2.6H20V18a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 18z"/>',
+ trophy:'<path d="M8 4.4h8v4.2a4 4 0 0 1-8 0z"/><path d="M8 5.6H5.4v1.6A3 3 0 0 0 8 10"/><path d="M16 5.6h2.6v1.6A3 3 0 0 1 16 10"/><path d="M12 12.6v3.2"/><path d="M8.4 20h7.2"/><path d="M9.6 20v-1.6a2.4 2.4 0 0 1 2.4-2.4 2.4 2.4 0 0 1 2.4 2.4V20"/>',
+ medal:'<circle cx="12" cy="14.6" r="4.6"/><path d="M9.4 10.4 7.6 4h3.2L12 6.6 13.2 4h3.2l-1.8 6.4"/>',
+ sparkle:'<path d="M12 3.6l1.8 4.8 4.8 1.8-4.8 1.8L12 16.8l-1.8-4.8L5.4 10.2l4.8-1.8z"/><path d="M18.4 16.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/>',
+ tv:'<rect x="3" y="6.6" width="18" height="12.4" rx="2.2"/><path d="M9 3.6l3 3 3-3"/>',
+ ice:'<path d="M7.6 3.6h8.8l-4.4 9z"/><path d="M12 12.6 9.6 20.4h4.8z"/>',
+ park:'<path d="M3.6 18.8h16.8"/><path d="M7 18.8 12 7.6l5 11.2"/><path d="M9.6 18.8 12 13.4l2.4 5.4"/>',
+ check:'<path d="M4.5 12.4 9.6 17.5 19.5 7.2"/>',
+ refresh:'<path d="M4.6 12a7.4 7.4 0 0 1 12.6-5.2L20 9.4"/><path d="M20 4.6v4.8h-4.8"/><path d="M19.4 12A7.4 7.4 0 0 1 6.8 17.2L4 14.6"/><path d="M4 19.4v-4.8h4.8"/>'
+};
+const OLD_EMOJI={'📺':'tv','🍦':'ice','🏞️':'park','🏞':'park','🎁':'gift','📖':'book','🧮':'math','🔤':'word','📚':'book','🏃':'run','🏅':'medal','🏆':'trophy','🌟':'star','🎉':'sparkle','✅':'check'};
+function icKey(v){
+  const t=String(v==null?'':v).trim();
+  if(IC[t])return t;
+  if(OLD_EMOJI[t])return OLD_EMOJI[t];
+  return null;
+}
+function svgOf(k){ return '<svg class="ic" viewBox="0 0 24 24">'+(IC[k]||IC.goal||IC.sparkle)+'</svg>'; }
+function icVal(v,fallback){
+  const k=icKey(v);
+  return k?svgOf(k):(v?('<span style="font-size:18px">'+String(v)+'</span>'):svgOf(fallback||'gift'));
+}
+
+const defaults={score:0,records:{},mistakes:[],rewards:[{id:1,icon:'tv',name:'看动画 30 分钟',cost:50},{id:2,icon:'ice',name:'选一个喜欢的冰淇淋',cost:80},{id:3,icon:'park',name:'周末家庭出游',cost:200}],lastBackup:0,wordIndex:0};
 let db=load();
-const tasks=[{id:'chinese',icon:'📖',name:'语文阅读',desc:'课外阅读 20 分钟',points:10},{id:'math',icon:'🧮',name:'数学练习',desc:'完成当天练习并检查',points:10},{id:'english',icon:'🔤',name:'英语学习',desc:'单词或课文 15 分钟',points:10},{id:'reading',icon:'📚',name:'大声朗读',desc:'课文或故事 10 分钟',points:5},{id:'sport',icon:'🏃',name:'运动时间',desc:'跳绳、跑步或打球',points:5}];
+const tasks=[{id:'chinese',icon:'book',name:'语文阅读',desc:'课外阅读 20 分钟',points:10},{id:'math',icon:'math',name:'数学练习',desc:'完成当天练习并检查',points:10},{id:'english',icon:'word',name:'英语学习',desc:'单词或课文 15 分钟',points:10},{id:'reading',icon:'book',name:'大声朗读',desc:'课文或故事 10 分钟',points:5},{id:'sport',icon:'run',name:'运动时间',desc:'跳绳、跑步或打球',points:5}];
 const words=[['apple','/ˈæp.l/','苹果','I eat an apple every day.'],['library','/ˈlaɪ.brer.i/','图书馆','We read books in the library.'],['science','/ˈsaɪ.əns/','科学','Science is my favourite subject.'],['clever','/ˈklev.ər/','聪明的','The clever boy solved the problem.'],['between','/bɪˈtwiːn/','在……之间','The bank is between the two shops.'],['hobby','/ˈhɒb.i/','业余爱好','My hobby is collecting stamps.'],['future','/ˈfjuː.tʃər/','将来','What do you want to be in the future?'],['healthy','/ˈhel.θi/','健康的','Running helps us stay healthy.'],['festival','/ˈfes.tɪ.vəl/','节日','The Spring Festival is coming.'],['invite','/ɪnˈvaɪt/','邀请','I will invite my friends to my party.'],['museum','/mjuˈziː.əm/','博物馆','There are many old things in the museum.'],['delicious','/dɪˈlɪʃ.əs/','美味的','The noodles taste delicious.']];
 function load(){try{return Object.assign({},defaults,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return {...defaults}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(db));renderTop()}
 function dateKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function todayRec(){if(!db.records[dateKey()])db.records[dateKey()]={tasks:[],earned:0};return db.records[dateKey()]}
 function toast(t,fn,ms){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el.t);el.t=setTimeout(()=>el.classList.remove('show'),ms||1800)}
-function celebrate(icon='🎉'){const e=document.createElement('div');e.className='confetti';e.textContent=icon;document.body.appendChild(e);setTimeout(()=>e.remove(),950)}
+function celebrate(icon='sparkle'){const e=document.createElement('div');e.className='confetti';e.innerHTML=svgOf(icon);document.body.appendChild(e);setTimeout(()=>e.remove(),950)}
 function renderTop(){document.getElementById('scoreTop').textContent=db.score;document.getElementById('scoreBig').textContent=db.score}
 const titles={home:'成长岛',words:'单词卡片',mistakes:'错题本',timer:'专注时间',rewards:'奖励商城'};
 function go(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('active',e.id==='view-'+v));document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('active',e.dataset.v===v));document.getElementById('pageTitle').textContent=titles[v];window.scrollTo(0,0);if(v==='home')renderHome();if(v==='words')renderWord();if(v==='mistakes')renderMistakes();if(v==='rewards')renderRewards()}
-function renderHome(){const r=todayRec();document.getElementById('todayText').textContent=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});document.getElementById('doneCount').textContent=r.tasks.length+'/'+tasks.length;document.getElementById('todayScore').textContent=r.earned;document.getElementById('streak').textContent=calcStreak();document.getElementById('taskList').innerHTML=tasks.map(t=>{const done=r.tasks.includes(t.id);return `<div class="task"><button class="check ${done?'done':''}" onclick="toggleTask('${t.id}')">${done?'✓':t.icon}</button><div class="task-info"><b><span>${t.name}</span></b><span>${t.desc}</span></div><span class="points">+${t.points} 分</span></div>`}).join('');const days=db.lastBackup?Math.floor((Date.now()-db.lastBackup)/86400000):null;document.getElementById('backupNotice').innerHTML=days===null?'<div class="notice">💾 数据只保存在这台设备。用过几天后，请点底部「打卡」页长按标题导出备份（原型演示）。</div>':days>=7?`<div class="notice">💾 距上次备份 ${days} 天，建议导出备份。</div>`:''}
-function toggleTask(id){const r=todayRec(),t=tasks.find(x=>x.id===id),i=r.tasks.indexOf(id);if(i>=0){r.tasks.splice(i,1);db.score-=t.points;r.earned-=t.points;toast('已取消打卡')}else{r.tasks.push(id);db.score+=t.points;r.earned+=t.points;celebrate('🌟');toast(`太棒啦！获得 ${t.points} 积分`)}save();renderHome()}
+function renderHome(){const r=todayRec();document.getElementById('todayText').textContent=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});document.getElementById('doneCount').textContent=r.tasks.length+'/'+tasks.length;document.getElementById('todayScore').textContent=r.earned;document.getElementById('streak').textContent=calcStreak();document.getElementById('taskList').innerHTML=tasks.map(t=>{const done=r.tasks.includes(t.id);return `<div class="task"><button class="check ${done?'done':''}" onclick="toggleTask('${t.id}')">${done?svgOf('check'):icVal(t.icon,'check')}</button><div class="task-info"><b><span>${t.name}</span></b><span>${t.desc}</span></div><span class="points">+${t.points} 分</span></div>`}).join('');const days=db.lastBackup?Math.floor((Date.now()-db.lastBackup)/86400000):null;document.getElementById('backupNotice').innerHTML=days===null?'<div class="notice">'+svgOf('save')+' 数据只保存在这台设备。用过几天后，请点底部「打卡」页长按标题导出备份（原型演示）。</div>':days>=7?`<div class="notice">${svgOf('save')} 距上次备份 ${days} 天，建议导出备份。</div>`:''}
+function toggleTask(id){const r=todayRec(),t=tasks.find(x=>x.id===id),i=r.tasks.indexOf(id);if(i>=0){r.tasks.splice(i,1);db.score-=t.points;r.earned-=t.points;toast('已取消打卡')}else{r.tasks.push(id);db.score+=t.points;r.earned+=t.points;celebrate('star');toast(`太棒啦！获得 ${t.points} 积分`)}save();renderHome()}
 function calcStreak(){let n=0,d=new Date();for(let i=0;i<365;i++){const rec=db.records[dateKey(d)];if(rec&&rec.tasks.length>0)n++;else if(i>0)break;else{ }d.setDate(d.getDate()-1)}return n}
 /* 单词卡 */
 let flipped=false;
@@ -175,21 +223,21 @@ function rateWord(known){if(known){db.score+=2;todayRec().earned+=2;toast('认�
 function openMistakeModal(){document.getElementById('mistakeModal').classList.add('show')}
 function closeModal(id){document.getElementById(id).classList.remove('show')}
 function saveMistake(){const title=document.getElementById('mTitle').value.trim(),note=document.getElementById('mNote').value.trim();if(!title)return toast('先写一下题目哦');db.mistakes.unshift({id:Date.now(),subject:document.getElementById('mSubject').value,title,note,done:false});document.getElementById('mTitle').value='';document.getElementById('mNote').value='';save();closeModal('mistakeModal');go('mistakes');toast('错题收好啦')}
-function renderMistakes(){const el=document.getElementById('mistakeList');if(!db.mistakes.length){el.innerHTML='<div class="empty"><span>📭</span>还没有错题，去记第一道吧</div>';return}el.innerHTML=db.mistakes.map(m=>`<div class="mistake" style="${m.done?'opacity:.55;border-color:var(--green)':''}"><span class="tag">${m.subject}</span>${m.done?'<span class="tag">已掌握</span>':''}<b><span>${esc(m.title)}</span></b><p>${esc(m.note||'还没写错因')}</p><div class="row"><button class="btn small secondary" onclick="toggleMistake(${m.id})">${m.done?'再复习':'✓ 我会了'}</button><button class="btn small secondary" onclick="delMistake(${m.id})">删除</button></div></div>`).join('')}
-function toggleMistake(id){const m=db.mistakes.find(x=>x.id===id);m.done=!m.done;if(m.done){db.score+=5;celebrate('🏅');toast('攻克错题，+5 积分')}save();renderMistakes()}
+function renderMistakes(){const el=document.getElementById('mistakeList');if(!db.mistakes.length){el.innerHTML='<div class="empty"><span>'+IC.inbox+'</span>还没有错题，去记第一道吧</div>';return}el.innerHTML=db.mistakes.map(m=>`<div class="mistake" style="${m.done?'opacity:.55;border-color:var(--green)':''}"><span class="tag">${m.subject}</span>${m.done?'<span class="tag">已掌握</span>':''}<b><span>${esc(m.title)}</span></b><p>${esc(m.note||'还没写错因')}</p><div class="row"><button class="btn small secondary" onclick="toggleMistake(${m.id})">${m.done?'再复习':'我会了'}</button><button class="btn small secondary" onclick="delMistake(${m.id})">删除</button></div></div>`).join('')}
+function toggleMistake(id){const m=db.mistakes.find(x=>x.id===id);m.done=!m.done;if(m.done){db.score+=5;celebrate('medal');toast('攻克错题，+5 积分')}save();renderMistakes()}
 function delMistake(id){db.mistakes=db.mistakes.filter(x=>x.id!==id);save();renderMistakes()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 /* 番茄钟 */
 let total=25*60,left=total,timerId=null;
 function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function drawTimer(){document.getElementById('timerText').textContent=fmt(left);document.getElementById('timerRing').style.setProperty('--p',((total-left)/total*100)+'%')}
-function toggleTimer(){if(timerId){clearInterval(timerId);timerId=null;document.getElementById('timerBtn').textContent='继续专注';document.getElementById('timerLabel').textContent='已暂停';return}timerId=setInterval(()=>{left--;drawTimer();if(left<=0){clearInterval(timerId);timerId=null;db.score+=10;todayRec().earned+=10;save();celebrate('🏆');toast('完成专注，+10 积分');document.getElementById('timerLabel').textContent='完成啦，休息一下吧';document.getElementById('timerBtn').textContent='开始专注';left=total;drawTimer()}},1000);document.getElementById('timerBtn').textContent='暂停';document.getElementById('timerLabel').textContent='正在专注，别走神哦'}
+function toggleTimer(){if(timerId){clearInterval(timerId);timerId=null;document.getElementById('timerBtn').textContent='继续专注';document.getElementById('timerLabel').textContent='已暂停';return}timerId=setInterval(()=>{left--;drawTimer();if(left<=0){clearInterval(timerId);timerId=null;db.score+=10;todayRec().earned+=10;save();celebrate('trophy');toast('完成专注，+10 积分');document.getElementById('timerLabel').textContent='完成啦，休息一下吧';document.getElementById('timerBtn').textContent='开始专注';left=total;drawTimer()}},1000);document.getElementById('timerBtn').textContent='暂停';document.getElementById('timerLabel').textContent='正在专注，别走神哦'}
 function resetTimer(){clearInterval(timerId);timerId=null;left=total;drawTimer();document.getElementById('timerBtn').textContent='开始专注';document.getElementById('timerLabel').textContent='准备好就开始'}
 /* 奖励 */
-function renderRewards(){renderTop();document.getElementById('rewardList').innerHTML=db.rewards.map(r=>`<div class="reward"><span class="emoji">${r.icon||'🎁'}</span><div class="reward-info"><b><span>${esc(r.name)}</span></b><span>需要 ${r.cost} 积分</span></div><button class="btn small ${db.score>=r.cost?'orange':'secondary'}" onclick="redeem(${r.id})">兑换</button></div>`).join('')}
-function redeem(id){const r=db.rewards.find(x=>x.id===id);if(db.score<r.cost)return toast(`还差 ${r.cost-db.score} 积分，继续加油`);if(!confirm(`用 ${r.cost} 积分兑换「${r.name}」吗？`))return;db.score-=r.cost;save();renderRewards();celebrate('🎁');toast('兑换成功，记得告诉家长')}
+function renderRewards(){renderTop();document.getElementById('rewardList').innerHTML=db.rewards.map(r=>`<div class="reward"><span class="emoji">${icVal(r.icon,'gift')}</span><div class="reward-info"><b><span>${esc(r.name)}</span></b><span>需要 ${r.cost} 积分</span></div><button class="btn small ${db.score>=r.cost?'orange':'secondary'}" onclick="redeem(${r.id})">兑换</button></div>`).join('')}
+function redeem(id){const r=db.rewards.find(x=>x.id===id);if(db.score<r.cost)return toast(`还差 ${r.cost-db.score} 积分，继续加油`);if(!confirm(`用 ${r.cost} 积分兑换「${r.name}」吗？`))return;db.score-=r.cost;save();renderRewards();celebrate('gift');toast('兑换成功，记得告诉家长')}
 function openRewardModal(){document.getElementById('rewardModal').classList.add('show')}
-function saveReward(){const name=document.getElementById('rName').value.trim(),cost=parseInt(document.getElementById('rCost').value);if(!name||!cost)return toast('把名称和积分填好哦');db.rewards.push({id:Date.now(),icon:'🎁',name,cost});save();closeModal('rewardModal');document.getElementById('rName').value='';renderRewards();toast('新奖励添加好啦')}
+function saveReward(){const name=document.getElementById('rName').value.trim(),cost=parseInt(document.getElementById('rCost').value);if(!name||!cost)return toast('把名称和积分填好哦');db.rewards.push({id:Date.now(),icon:'gift',name,cost});save();closeModal('rewardModal');document.getElementById('rName').value='';renderRewards();toast('新奖励添加好啦')}
 /* 备份：长按首页标题导出；导入通过控制台入口后续完善，这里保留标准函数 */
 function exportBackup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='备份_'+dateKey()+'.json';a.click();URL.revokeObjectURL(a.href);db.lastBackup=Date.now();save();renderHome();toast('备份文件已导出')}
 let pressTimer;document.getElementById('pageTitle').addEventListener('pointerdown',()=>{pressTimer=setTimeout(exportBackup,800)});['pointerup','pointerleave','pointercancel'].forEach(e=>document.getElementById('pageTitle').addEventListener(e,()=>clearTimeout(pressTimer)));
