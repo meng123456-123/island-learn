@@ -1,4 +1,4 @@
-const CACHE = 'growth-island-v10';
+const CACHE = 'growth-island-v11';
 const CORE = ['./', './manifest.webmanifest', './assets/icon-192.png', './assets/icon-512.png', './assets/apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
