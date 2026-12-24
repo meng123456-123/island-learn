@@ -113,7 +113,7 @@ label{display:block;font-size:13px;color:var(--sub);margin:12px 0 6px}
     <button class="tool" onclick="openMistakeModal()"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M4.5 19.5l.8-3.8L16.4 4.6a2 2 0 0 1 2.8 2.8L8.3 18.7z"/><path d="M14.6 6.4l3 3"/></svg></span><b>记一道错题</b><span>下次不再错</span></button>
     <button class="tool" onclick="go('rewards')"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><rect x="3.4" y="9" width="17.2" height="11.4" rx="2"/><path d="M3.4 13.2h17.2"/><path d="M12 9v11.4"/><path d="M12 9C10.6 6 9.4 4.6 8 4.6a2.2 2.2 0 0 0 0 4.4z"/><path d="M12 9c1.4-3 2.6-4.4 4-4.4a2.2 2.2 0 0 1 0 4.4z"/></svg></span><b>奖励商城</b><span>积分换小心愿</span></button>
   </div>
-  <p class="muted center" style="margin-top:18px"><a href="javascript:snapPick()" style="color:inherit;text-decoration:underline">历史备份</a> · <a href="javascript:refreshApp()" style="color:inherit;text-decoration:underline">刷新页面</a> · 功能有更新时点一下就到最新</p>
+  <p class="muted center" style="margin-top:18px"><a href="javascript:snapPick()" style="color:inherit;text-decoration:underline">历史备份</a> · <a href="javascript:snapSaveNow()" style="color:inherit;text-decoration:underline">存一份</a> · <a href="javascript:refreshApp()" style="color:inherit;text-decoration:underline">刷新页面</a> · 功能有更新时点一下就到最新</p>
 </section>
 <!-- 单词 -->
 <section class="view" id="view-words">
@@ -223,6 +223,23 @@ function snapAuto(s){
   }catch(e){}                                              // 存满了也不影响记录
 }
 setTimeout(function(){ window.__snapReady = true; }, 1200);
+
+/* 手点「现在存一份」：立刻留一份，并把这次算作已经存过，离开时不再重复 */
+function snapSaveNow(){
+  try{
+    var s = JSON.stringify(db);
+    var a = snapAll();
+    if(a.length && a[a.length-1].d === s){
+      window.__snapDirty = false;
+      toast('这一份已经存过了');
+      return;
+    }
+    window.__snapDirty = false;
+    window.__snapReady = true;
+    snapAuto(s);
+    toast('存好了，这是最新一份');
+  }catch(e){ toast('没存上，稍后再试'); }
+}
 /* 只在这次用完、离开页面时留一份；改的过程中不占位 */
 function snapFlush(){
   if(!window.__snapReady || !window.__snapDirty) return;
