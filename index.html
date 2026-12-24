@@ -202,7 +202,7 @@ let db=load();
 const tasks=[{id:'chinese',icon:'book',name:'语文阅读',desc:'课外阅读 20 分钟',points:10},{id:'math',icon:'math',name:'数学练习',desc:'完成当天练习并检查',points:10},{id:'english',icon:'word',name:'英语学习',desc:'单词或课文 15 分钟',points:10},{id:'reading',icon:'book',name:'大声朗读',desc:'课文或故事 10 分钟',points:5},{id:'sport',icon:'run',name:'运动时间',desc:'跳绳、跑步或打球',points:5}];
 const words=[['apple','/ˈæp.l/','苹果','I eat an apple every day.'],['library','/ˈlaɪ.brer.i/','图书馆','We read books in the library.'],['science','/ˈsaɪ.əns/','科学','Science is my favourite subject.'],['clever','/ˈklev.ər/','聪明的','The clever boy solved the problem.'],['between','/bɪˈtwiːn/','在……之间','The bank is between the two shops.'],['hobby','/ˈhɒb.i/','业余爱好','My hobby is collecting stamps.'],['future','/ˈfjuː.tʃər/','将来','What do you want to be in the future?'],['healthy','/ˈhel.θi/','健康的','Running helps us stay healthy.'],['festival','/ˈfes.tɪ.vəl/','节日','The Spring Festival is coming.'],['invite','/ɪnˈvaɪt/','邀请','I will invite my friends to my party.'],['museum','/mjuˈziː.əm/','博物馆','There are many old things in the museum.'],['delicious','/dɪˈlɪʃ.əs/','美味的','The noodles taste delicious.']];
 function load(){try{return Object.assign({},defaults,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return {...defaults}}}
-function save(){const _s=JSON.stringify(db);localStorage.setItem(KEY,_s);try{snapAuto(_s)}catch(e){}renderTop()}
+function save(){const _s=JSON.stringify(db);localStorage.setItem(KEY,_s);window.__snapDirty=true;renderTop()}
 
 /* ===== 本地自动留底：永远保留最新 3 份，导入时能直接选 ===== */
 var SNAP_KEY = KEY + ':snap';
@@ -223,6 +223,17 @@ function snapAuto(s){
   }catch(e){}                                              // 存满了也不影响记录
 }
 setTimeout(function(){ window.__snapReady = true; }, 1200);
+/* 只在这次用完、离开页面时留一份；改的过程中不占位 */
+function snapFlush(){
+  if(!window.__snapReady || !window.__snapDirty) return;
+  window.__snapDirty = false;
+  snapAuto();
+}
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState === 'hidden') snapFlush();
+});
+window.addEventListener('pagehide', snapFlush);
+
 function snapSummary(s){
   try{
     var o = JSON.parse(s);
@@ -255,7 +266,7 @@ function snapPick(){
     : '';
   m.innerHTML = '<div style="background:#fff;border-radius:20px;padding:20px 18px 14px;width:100%;max-width:420px;max-height:82vh;overflow:auto;box-shadow:0 18px 50px rgba(40,20,10,.24)">'
     + '<h2 style="margin:0 0 4px;font-size:18px">恢复到哪一份？</h2>'
-    + '<p style="margin:0 0 6px;font-size:12.5px;color:#8a8a90;line-height:1.6">每次改动都会悄悄留一份，只留最新 3 份。</p>'
+    + '<p style="margin:0 0 6px;font-size:12.5px;color:#8a8a90;line-height:1.6">每次改完离开时留一份，只留最新 3 份。</p>'
     + rows
     + '<div style="display:flex;gap:9px;margin-top:14px">'
     + fileBtn
